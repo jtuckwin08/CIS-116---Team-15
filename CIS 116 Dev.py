@@ -19,7 +19,7 @@ while choice.upper() != "Q":
         print()
         pass_details(password)
         if password["symbols"] == "y" and password["numbers"] == "n":
-            character_pool = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%&"
+            character_pool = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%&" # password charactor pools
         elif password["symbols"] == "n" and password["numbers"] == "n":
             character_pool = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
         elif password["symbols"] == "n" and password["numbers"] == "y":
