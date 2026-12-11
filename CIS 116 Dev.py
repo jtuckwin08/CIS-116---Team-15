@@ -17,6 +17,10 @@ def pass_details(password):
     
     
 def pass_generator():
+    try:
+        file = open("passwords.txt", "w")
+    except FileNotFoundError:
+        print("\'Passwords\' file not found")
     password = {}
     print()
     pass_details(password)
@@ -31,7 +35,7 @@ def pass_generator():
     for i in range(password["password_length"]):
         password["final"] += random.choice(character_pool)
         file = open("passwords.txt", "a")
-    file.write(f"Site: {password["site"]} | Username: {password["username"]} | Password: {password["final"]}+\n")
+    file.write(f"\nSite: {password["site"]} | Username: {password["username"]} | Password: {password["final"]}\n")
     file.close()
     print()
 
@@ -39,13 +43,15 @@ def pass_generator():
 
 def pass_list():
     site_name = input("Enter the site name or enter 'A' to get all the passwords list: ")
-    if site_name.upper() == "A":
+    try:
         file = open("passwords.txt", "r")
+    except FileNotFoundError:
+        print("\'Passwords\' file not found")
+    if site_name.upper() == "A":
         content = file.read()
         print(content)
         file.close()
     else:
-        file = open("passwords.txt", "r")
         found = False
         for line in file:
             if site_name.lower() in line.lower():
