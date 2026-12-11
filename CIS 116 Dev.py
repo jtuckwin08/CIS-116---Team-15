@@ -37,27 +37,36 @@ def save_passwords(passwords):
 def pass_details():
     site = input("Enter the site name: ")
     username = input("Enter your username: ")
+
     #Loops until user enters a number for password length
-    while True:
+    valid = False
+    while valid == False:
         try:
             password_length = int(input("Enter password length: "))
-            break
-
+            if password_length > 0:
+                valid = True
+            else:
+                print("Please enter a number greater than 0.")
         except ValueError:
             print("Please enter a number.")
+
     #Loops until user enters valid input: y or n for symbols and number charaters
-    while True:
+    valid = False
+    while valid == False:
         symbols = input("Include symbols? (y/n): ").lower()
         if symbols == "y" or symbols == "n":
-            break
+            valid = True
         else:
             print("Please enter y or n.")
-    while True:
+
+    valid = False
+    while valid == False:
         numbers = input("Include numbers? (y/n): ").lower()
         if numbers == "y" or numbers == "n":
-            break
+            valid = True
         else:
             print("Please enter y or n.")
+
     #Returns full details of password an details to generate password
     password = {
         "site": site,
@@ -74,15 +83,19 @@ def pass_details():
 def pass_generator(passwords):
     password = pass_details()
     character_pool = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
     #Checks from details for pool of characters to make password
     if password["symbols"] == "y":
         character_pool += "!@#$%&"
     if password["numbers"] == "y":
         character_pool += "1234567890"
+
     for i in range(password["password_length"]):
         password["final"] += random.choice(character_pool)
+
     passwords.append(password)
     save_passwords(passwords)
+
     #Displays generated password
     print()
     print("Your password is:", password["final"])
@@ -94,10 +107,13 @@ def pass_list(passwords):
     if len(passwords) == 0:
         print("There are no saved passwords.")
         return
+
     site_name = input(
         "Enter a site name or enter 'A' to see all passwords: "
     )
+
     found = False
+
     #Loops through list of password and checks if name matches, then displays details
     for password in passwords:
         if site_name.upper() == "A" or site_name.lower() in password["site"].lower():
@@ -106,6 +122,7 @@ def pass_list(passwords):
             print("Password:", password["final"])
             print()
             found = True
+
     if found == False:
         print("No matching entries found.")
 
@@ -115,18 +132,23 @@ def delete_password(passwords):
     if len(passwords) == 0:
         print("There are no passwords to delete.")
         return
+
     print("Saved passwords:")
+
     #Lists all passwords with number to delete
     for i in range(len(passwords)):
         print(i + 1, "-", passwords[i]["site"])
+
     try:
         choice = int(input("Enter the number of the password to delete: "))
+
         if choice >= 1 and choice <= len(passwords):
             deleted = passwords.pop(choice - 1)
             save_passwords(passwords)
             print(deleted["site"], "password deleted.")
         else:
             print("That number is not on the list.")
+
     except ValueError:
         print("Please enter a number.")
 
@@ -143,6 +165,7 @@ while choice.upper() != "Q":
     print("L - List or search passwords")
     print("D - Delete a password")
     print("Q - Quit")
+
     choice = input("Enter your choice: ")
 
     #Options for user: Generate password, List passwords, Delete password, or Quit
@@ -157,6 +180,7 @@ while choice.upper() != "Q":
 
     elif choice.upper() == "Q":
         print("Goodbye!")
+
     #Checks for invalid input and asks user to try again
     else:
         print("Invalid choice. Please try again.")
