@@ -61,7 +61,7 @@ These were found during testing (see `TEST_LOG.md`):
 | Member | GitHub username | Contribution |
 |---|---|---|
 | Devin Lin | @dl8212 | README.md and TESTLOG, functions on the code |
-| _Name 2_ | _@username_ | _e.g. file saving and loading_ |
+| _Jackson Tuckwin_ | _@jtuckwin08_ | _Comments, logic, and functions in code_ |
 | Adam Talla |@adamtallaksu | _e.g. list/search, delete, testing and README_ |
 
 # Testing
