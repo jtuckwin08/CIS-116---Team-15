@@ -62,7 +62,7 @@ These were found during testing (see `TEST_LOG.md`):
 |---|---|---|
 | Devin Lin | @dl8212 | README.md and TESTLOG, functions on the code |
 | _Jackson Tuckwin_ | _@jtuckwin08_ | _Comments, logic, and functions in code_ |
-| Adam Talla |@adamtallaksu | _e.g. list/search, delete, testing and README_ |
+| Adam Talla |@adamtallaksu | Planning, functions in code|
 
 # Testing
 
