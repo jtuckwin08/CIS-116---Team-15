@@ -1,0 +1,157 @@
+
+import random
+
+FILE_NAME = "passwords.txt"
+LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+NUMBERS = "1234567890"
+SYMBOLS = "!@#$%&"
+MENU = "Enter G to generate a password, L to list/search saved passwords, D to delete one, or Q to quit: "
+
+
+def get_choice():
+    # keeps asking until the user enters G, L, D or Q
+    choice = input(MENU).strip().upper()
+    while choice != "G" and choice != "L" and choice != "D" and choice != "Q":
+        print("Please enter G, L, D or Q.")
+        choice = input(MENU).strip().upper()
+    return choice
+
+
+def get_yes_no(question):
+    # returns True for y and False for n
+    answer = input(question).strip().lower()
+    while answer != "y" and answer != "n":
+        print("Please enter y or n.")
+        answer = input(question).strip().lower()
+    return answer == "y"
+
+
+def get_text(question):
+    # keeps asking until the user types something
+    text = input(question).strip()
+    while text == "" or "|" in text:
+        print("This can't be empty or contain the | character.")
+        text = input(question).strip()
+    return text
+
+
+def get_length():
+    # keeps asking until the user enters a number from 4 to 64
+    while True:
+        try:
+            length = int(input("Enter password length (4-64): "))
+            if length >= 4 and length <= 64:
+                return length
+            print("Length must be between 4 and 64.")
+        except ValueError:
+            print("Please enter a whole number.")
+
+
+def load_passwords():
+    # reads passwords.txt and returns a list of dictionaries
+    passwords = []
+    bad_lines = 0
+    try:
+        file = open(FILE_NAME, "r")
+        for line in file:
+            parts = line.strip().split("|")
+            if len(parts) == 3:
+                entry = {"site": parts[0], "username": parts[1], "password": parts[2]}
+                passwords.append(entry)
+            else:
+                bad_lines += 1
+        file.close()
+    except FileNotFoundError:
+        print("No saved passwords file yet, starting with an empty list.")
+    if bad_lines > 0:
+        print("Skipped", bad_lines, "bad line(s) in the file.")
+    return passwords
+
+
+def save_passwords(passwords):
+    # writes every password in the list to passwords.txt
+    file = open(FILE_NAME, "w")
+    for entry in passwords:
+        file.write(entry["site"] + "|" + entry["username"] + "|" + entry["password"] + "\n")
+    file.close()
+
+
+def make_password(length, symbols, numbers):
+    # builds a random password and returns it
+    pool = LETTERS
+    password = ""
+    if symbols:
+        pool += SYMBOLS
+        password += random.choice(SYMBOLS)   # start with one symbol so there is always one
+    if numbers:
+        pool += NUMBERS
+        password += random.choice(NUMBERS)   # start with one number
+    for i in range(length - len(password)):
+        password += random.choice(pool)
+    return password
+
+
+def add_password(passwords):
+    site = get_text("Enter the site name for this password: ")
+    username = get_text("Enter your username: ")
+    length = get_length()
+    symbols = get_yes_no("Include symbols? (y/n): ")
+    numbers = get_yes_no("Include numbers? (y/n): ")
+
+    new_password = make_password(length, symbols, numbers)
+    entry = {"site": site, "username": username, "password": new_password}
+    passwords.append(entry)
+    save_passwords(passwords)
+    print("Saved:", site, "|", username, "|", new_password)
+
+
+def list_passwords(passwords):
+    if len(passwords) == 0:
+        print("No saved passwords yet.")
+        return
+    site_name = input("Enter the site name or enter 'A' to get all the passwords: ").strip()
+    found = False
+    for entry in passwords:
+        if site_name.upper() == "A" or site_name.lower() in entry["site"].lower():
+            print("Site:", entry["site"], "| Username:", entry["username"], "| Password:", entry["password"])
+            found = True
+    if found == False:
+        print("No matching entries found.")
+
+
+def delete_password(passwords):
+    if len(passwords) == 0:
+        print("No saved passwords to delete.")
+        return
+    for i in range(len(passwords)):
+        print(i + 1, "-", passwords[i]["site"], "|", passwords[i]["username"])
+    while True:
+        try:
+            number = int(input("Enter the number to delete (0 to cancel): "))
+            if number >= 0 and number <= len(passwords):
+                break
+            print("Please pick a number from the list.")
+        except ValueError:
+            print("Please enter a whole number.")
+    if number != 0:
+        removed = passwords.pop(number - 1)
+        save_passwords(passwords)
+        print("Deleted", removed["site"])
+
+
+# main program
+passwords = load_passwords()
+choice = get_choice()
+while choice != "Q":
+    print()
+    if choice == "G":
+        add_password(passwords)
+    elif choice == "L":
+        list_passwords(passwords)
+    elif choice == "D":
+        delete_password(passwords)
+    print()
+    choice = get_choice()
+print("Goodbye!")
+
+what about thos
