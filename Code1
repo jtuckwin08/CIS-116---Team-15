@@ -153,5 +153,3 @@ while choice != "Q":
     print()
     choice = get_choice()
 print("Goodbye!")
-
-what about thos
